@@ -2,6 +2,11 @@
 
 ## Unreleased
 
+## [0.5.0] 2026-02-21
+### Changed
+- Rename project to 'SignupCards'
+- Update HTTP client to use new endpoint (at api.signup.cards)
+
 
 ## [0.4.0] 2024-05-25
 ### Added
