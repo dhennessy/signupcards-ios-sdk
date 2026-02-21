@@ -4,13 +4,13 @@
 import PackageDescription
 
 let package = Package(
-    name: "InAppTools",
+    name: "SignupCards",
     platforms: [.iOS(.v15), .macOS(.v12)],
     products: [
         // Products define the executables and libraries a package produces, making them visible to other packages.
         .library(
-            name: "InAppTools",
-            targets: ["InAppTools"]),
+            name: "SignupCards",
+            targets: ["SignupCards"]),
     ],
     dependencies: [
         .package(url: "https://github.com/WeTransfer/Mocker.git", .upToNextMajor(from: "3.0.0"))
@@ -19,11 +19,11 @@ let package = Package(
         // Targets are the basic building blocks of a package, defining a module or a test suite.
         // Targets can depend on other targets in this package and products from dependencies.
         .target(
-            name: "InAppTools", 
+            name: "SignupCards", 
             resources: [.copy("PrivacyInfo.xcprivacy")]),
         .testTarget(
-            name: "InAppToolsTests",
-            dependencies: ["InAppTools", "Mocker"]),
+            name: "SignupCardsTests",
+            dependencies: ["SignupCards", "Mocker"]),
     ],
     swiftLanguageVersions: [.v5]
 )

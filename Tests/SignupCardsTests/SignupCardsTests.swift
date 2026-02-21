@@ -1,8 +1,8 @@
 import XCTest
 import Mocker
-@testable import InAppTools
+@testable import SignupCards
 
-final class InAppToolsTests: XCTestCase {
+final class SignupCardsTests: XCTestCase {
     let apiKey = "xyzzy"
     
     override func tearDownWithError() throws {
@@ -10,7 +10,7 @@ final class InAppToolsTests: XCTestCase {
     }
     
     func testSubscribeBadApiKey() async throws {
-        let url = URL(string: "https://api.inapptools.com/v1/lists/mylist/members/alice@example.com/")!
+        let url = URL(string: "https://api.signup.cards/v1/lists/mylist/members/alice@example.com/")!
         let data = try! JSONSerialization.data(withJSONObject: ["detail": "Unauthorized"])
         let mock = Mock(url: url, statusCode: 401, data: [.put: data])
         mock.register()
@@ -19,7 +19,7 @@ final class InAppToolsTests: XCTestCase {
             _ = try await MailingList(apiKey: "badKey").subscribe(listId: "mylist", email: "alice@example.com")
             XCTFail()
         } catch {
-            if let e = error as? InAppToolsError, case let InAppToolsError.requestError(statusCode, body) = e {
+            if let e = error as? SignupCardsError, case let SignupCardsError.requestError(statusCode, body) = e {
                 XCTAssertEqual(statusCode, 401)
                 XCTAssertEqual(body, "{\"detail\":\"Unauthorized\"}")
             } else {
@@ -29,7 +29,7 @@ final class InAppToolsTests: XCTestCase {
     }
     
     func testSubscribeBadListId() async throws {
-        let url = URL(string: "https://api.inapptools.com/v1/lists/badlist/members/alice@example.com/")!
+        let url = URL(string: "https://api.signup.cards/v1/lists/badlist/members/alice@example.com/")!
         let data = try! JSONSerialization.data(withJSONObject: ["detail": "Unauthorized"])
         let mock = Mock(url: url, statusCode: 404, data: [.put: data])
         mock.register()
@@ -38,7 +38,7 @@ final class InAppToolsTests: XCTestCase {
             _ = try await MailingList(apiKey: apiKey).subscribe(listId: "badlist", email: "alice@example.com")
             XCTFail()
         } catch {
-            if let e = error as? InAppToolsError, case let InAppToolsError.requestError(statusCode, _) = e {
+            if let e = error as? SignupCardsError, case let SignupCardsError.requestError(statusCode, _) = e {
                 XCTAssertEqual(statusCode, 404)
             } else {
                 XCTFail()
@@ -47,7 +47,7 @@ final class InAppToolsTests: XCTestCase {
     }
     
     func testSubscribeSuccess() async throws {
-        let url = URL(string: "https://api.inapptools.com/v1/lists/mylist/members/alice@example.com/")!
+        let url = URL(string: "https://api.signup.cards/v1/lists/mylist/members/alice@example.com/")!
         let memberAlice = MailingList.Member(uuid: "012345", email: "alice@example.com", firstName: nil, lastName: nil, name: nil, fields: nil, tags: nil, status: .unsubscribed)
         let data = try JSONEncoder().encode(memberAlice)
         var mock = Mock(url: url, statusCode: 201, data: [.put: data])
@@ -64,7 +64,7 @@ final class InAppToolsTests: XCTestCase {
     }
     
     func testUnsubscribeSuccess() async throws {
-        let url = URL(string: "https://api.inapptools.com/v1/lists/mylist/members/012345/")!
+        let url = URL(string: "https://api.signup.cards/v1/lists/mylist/members/012345/")!
         let memberAlice = MailingList.Member(uuid: "012345", email: "alice@example.com", firstName: nil, lastName: nil, name: nil, fields: nil, tags: nil, status: .subscribed)
         let data = try JSONEncoder().encode(memberAlice)
         var mock = Mock(url: url, statusCode: 201, data: [.put: data])

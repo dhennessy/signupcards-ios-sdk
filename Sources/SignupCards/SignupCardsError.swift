@@ -1,11 +1,11 @@
 import Foundation
 
-enum InAppToolsError: Error {
+enum SignupCardsError: Error {
     case invalidResponse
     case requestError(Int, String)  // HTTP 4xx / 5xx
 }
 
-extension InAppToolsError: LocalizedError {
+extension SignupCardsError: LocalizedError {
     struct ErrorBody: Decodable {
         let detail: String
     }

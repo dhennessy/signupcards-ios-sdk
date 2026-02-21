@@ -36,7 +36,7 @@ public class MailingList {
         let status: Status
     }
 
-    public init(apiKey: String, session: URLSession = .shared, baseURL: URL = URL(string: "https://api.inapptools.com/v1/")!) {
+    public init(apiKey: String, session: URLSession = .shared, baseURL: URL = URL(string: "https://api.signup.cards/v1/")!) {
         self.apiKey = apiKey
         self.session = session
         self.baseURL = baseURL
@@ -80,7 +80,7 @@ public class MailingList {
     
     private func validateHttpResponse(data: Data, response: URLResponse) throws {
         guard let http = response as? HTTPURLResponse else {
-            throw InAppToolsError.invalidResponse
+            throw SignupCardsError.invalidResponse
         }
         
         switch http.statusCode {
@@ -89,10 +89,10 @@ public class MailingList {
             
         case 400...599:
             let body = String(data: data, encoding: .utf8) ?? ""
-            throw InAppToolsError.requestError(http.statusCode, body)
+            throw SignupCardsError.requestError(http.statusCode, body)
             
         default:
-            throw InAppToolsError.invalidResponse
+            throw SignupCardsError.invalidResponse
         }
     }
 }
