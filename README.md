@@ -4,91 +4,73 @@
 [![](https://img.shields.io/endpoint?url=https%3A%2F%2Fswiftpackageindex.com%2Fapi%2Fpackages%2Fdhennessy%2Fsignupcards-ios-sdk%2Fbadge%3Ftype%3Dplatforms)](https://swiftpackageindex.com/dhennessy/signupcards-ios-sdk)
 ![License: MIT](https://img.shields.io/badge/License-MIT-yellow)
 
-SignupCards is a library written in Swift that let's you easily add mobile users to your mailing lists.
+A SwiftUI card that lets people join your mailing list from your iOS or Mac app, and leave it again from the same place.
 
-## Prerequisites
+```swift
+import SignupCards
 
-To use SignupCards, you'll first need to generate an APIKEY. To generate one, sign into https://signup.cards and select Profile. Then, under "API Keys", click "New API Key" and follow the instructions.
+SignupCard("YOUR_LIST")
+```
+
+[Sign-up cards](https://signup.cards) is in development, and you can't create your own lists yet. Join the list there to hear when you can.
 
 ## Requirements
 
-- Xcode 14 / Swift 5.7
-- iOS >= 15.0
-- macOS >= 12.0
-
-
-## Usage
-
-For all the following examples, import the library beforehand:
-
-```
-import SignupCards
-```
-
-### Adding a user to your mailing list
-
-To get the id of your mailing list, sign into https://signup.cards and copy the `List ID` of your mailing list.
-
-Once the user has entered their email address, you can subscribe them to a mailing list with:
-
-```
-let member = try await MailingList(apiKey: apiKey).subscribe(listId: listId, email: email)
-```
-
-If the `subscribe` method throws an exception, the most likely causes are an incorrect apiKey, or an incorrect listId. 
-Calling `subscribe` with an email that is already subscribed to your mailing list will not cause an error.
-
-The returned `member` is a struct with a copy of the saved attributes, along with a `uuid` attribute. Save this somewhere 
-if you want to later offer the user the ability to unsubscribe
-
-### Adding a user with additional attributes
-
-There are a number of optional attributes that you can add to a subscription call:
-
-```
-let member = try await MailingList(apiKey: apiKey).subscribe(listId: listId, email: email, firstName: firstName, lastName: lastName, name: name, fields: fields, tags: tags)
-```
-
-- firstName, lastName, name: some mailing list platforms deal differently with a first / last name versus a full name. Prompt the user for whatever suits your mailing list platform and omit the rest.
-- fields: a set of key, value pairs that can be used to segment the users later.
-- tags: a set of "tags" that should be associated with this user.
-
-The returned `member` is a struct with a copy of the saved attributes, along with a `uuid` attribute. Save this somewhere 
-if you want to later offer the user the ability to unsubscribe
-
-### Unsubscribing a user from your mailing list
-
-```
-let member = try await mailingList.unsubscribe(listId: listId, uuid: uuid)
-```
-
-Unsubscribing a user does not delete their record on the server - it simply marks them as 'unsubscribed'
-on the mailing list platform. To re-subscribe them, call the `subscribe` function again.
+- iOS 17 or macOS 14
+- Xcode 16
+- In a sandboxed Mac app, turn on **Outgoing Connections (Client)** under Signing & Capabilities
 
 ## Installation
 
-### Swift Package Manager
+In Xcode, choose **File > Add Package Dependencies** and enter `https://github.com/dhennessy/signupcards-ios-sdk`.
 
-To install SignupCards using [Swift Package Manager](https://swift.org/package-manager/) using Xcode:
+## The card
 
-1. In Xcode, select "File" -> "Add Package Dependencies..."
-2. Enter https://github.com/dhennessy/signupcards-ios-sdk.git
+The card handles everything: signing up, asking people to confirm by email, remembering that they are subscribed, and unsubscribing. Its wording and look come from your dashboard, so you can change them without releasing an update. It keeps the last design it fetched for when people are offline.
 
-or you can add the following dependency to your `Package.swift`:
+Your list's key is not a secret. It identifies the list but gives no access to it.
 
+### Changing the look in code
+
+```swift
+SignupCard("YOUR_LIST")
+    .signupCardStyle(accent: .orange, corners: .pill, theme: .dark)
 ```
-.package(url: "https://github.com/dhennessy/signupcards-ios-sdk.git", from: "0.4.0")
+
+In a `List` or `Form`, where each row already looks like a card, hide the card's own background:
+
+```swift
+Form {
+    SignupCard("YOUR_LIST")
+        .signupCardStyle(showsBackground: false)
+}
 ```
 
-## Release Notes
+## Your own interface
 
-See [CHANGELOG.md](https://github.com/dhennessy/signupcards-ios-sdk/blob/main/CHANGELOG.md) for a list of changes.
+Use `Subscription` to build your own. Everything showing the same list stays in step.
 
-## Reporting Issues
+```swift
+let subscription = Subscription.list("YOUR_LIST")
 
-If you should hit any issues while using SignupCards, we appreciate bug reports on [GitHub Issues](https://github.com/dhennessy/signupcards-ios-sdk/issues).
+subscription.status                                    // .notSubscribed, .unconfirmed or .subscribed
+try await subscription.subscribe(email: "alice@example.com")
+try await subscription.unsubscribe()
+await subscription.refresh()                           // Check for changes made by email
+```
+
+`status` is observable, so SwiftUI views update by themselves. Errors have a `localizedDescription` you can show to people.
+
+After someone unsubscribes, tell them: "If you signed up before on another device, check your email to finish." The service cannot tell you when this applies, because that would reveal who is on your list.
+
+## Privacy
+
+The package includes a privacy manifest. It collects the email address people type, and their name if your list asks for it. It does no tracking. Include both in your app's privacy details on App Store Connect if you use them.
+
+## Reporting issues
+
+Please use [GitHub Issues](https://github.com/dhennessy/signupcards-ios-sdk/issues).
 
 ## License
 
-SignupCards is available under the MIT license. See [LICENSE.md](https://github.com/dhennessy/signupcards-ios-sdk/blob/main/LICENSE.md) for more info.
-
+MIT. See [LICENSE.md](LICENSE.md).

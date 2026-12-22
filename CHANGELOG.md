@@ -1,6 +1,20 @@
 # Changelog
 
 ## Unreleased
+A new start, for the new sign-up cards service. Earlier versions no longer work.
+
+### Added
+- `SignupCard`, a SwiftUI card for iOS and macOS
+- `Subscription`, for building your own interface
+- The device remembers who is subscribed, so people can unsubscribe at any time
+
+### Changed
+- Needs iOS 17 or macOS 14
+- Lists are identified by a public key, so no API key is needed in the app
+
+### Removed
+- `MailingList`, custom fields, tags, and separate first and last names
+- The Mocker dependency
 
 ## [0.5.0] 2026-02-21
 ### Changed
