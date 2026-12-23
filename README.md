@@ -20,6 +20,8 @@ SignupCard("YOUR_LIST")
 - Xcode 16
 - In a sandboxed Mac app, turn on **Outgoing Connections (Client)** under Signing & Capabilities
 
+For more than the basics, read the [guide](https://signup.cards/docs/ios). It is also in the package, so you can open it in Xcode under **Product > Build Documentation**.
+
 ## Installation
 
 In Xcode, choose **File > Add Package Dependencies** and enter `https://github.com/dhennessy/signupcards-ios-sdk`.

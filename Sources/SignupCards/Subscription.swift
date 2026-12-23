@@ -36,7 +36,9 @@ public final class Subscription {
     }
 
     /// The subscription to the list with this public key.
-    /// - Parameter server: Only needed when testing against a different service.
+    /// - Parameters:
+    ///   - key: Your list's public key.
+    ///   - server: Only needed when testing against a different service.
     public static func list(_ key: String, server: URL = defaultServer) -> Subscription {
         let id = "\(server.absoluteString) \(key)"
         if let existing = shared[id] { return existing }
@@ -47,7 +49,9 @@ public final class Subscription {
 
     /// Signs someone up. Afterwards `status` is `.unconfirmed` if they need to follow
     /// a link in an email, and otherwise `.subscribed`.
-    /// - Parameter name: Ignored unless the list asks for names.
+    /// - Parameters:
+    ///   - email: Spaces around it are ignored.
+    ///   - name: Ignored unless the list asks for names.
     public func subscribe(email: String, name: String? = nil) async throws {
         let email = email.trimmingCharacters(in: .whitespacesAndNewlines)
         let name = name?.trimmingCharacters(in: .whitespacesAndNewlines)

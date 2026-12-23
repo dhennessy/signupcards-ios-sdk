@@ -20,7 +20,11 @@ extension View {
     ///     .signupCardStyle(accent: .orange, corners: .pill)
     /// ```
     ///
-    /// - Parameter showsBackground: Use `false` in a `List` or `Form`, where the row already looks like a card.
+    /// - Parameters:
+    ///   - accent: The button's colour. Its text turns black or white to stay readable.
+    ///   - corners: How rounded the card and its controls are.
+    ///   - theme: Whether the card is light, dark, or matches the device.
+    ///   - showsBackground: Use `false` in a `List` or `Form`, where the row already looks like a card.
     public func signupCardStyle(
         accent: Color? = nil,
         corners: SignupCardCorners? = nil,

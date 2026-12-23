@@ -1,11 +1,14 @@
 # Changelog
 
 ## Unreleased
+
+## [0.6.0] 2026-12-23
 A new start, for the new Signup Cards service. Earlier versions no longer work.
 
 ### Added
 - `SignupCard`, a SwiftUI card for iOS and macOS
 - `Subscription`, for building your own interface
+- A guide, which Xcode can show with its documentation
 - The device remembers who is subscribed, so people can unsubscribe at any time
 
 ### Changed
