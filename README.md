@@ -12,7 +12,7 @@ import SignupCards
 SignupCard("YOUR_LIST")
 ```
 
-[Sign-up cards](https://signup.cards) is in development, and you can't create your own lists yet. Join the list there to hear when you can.
+[Signup Cards](https://signup.cards) is in development, and you can't create your own lists yet. Join the list there to hear when you can.
 
 ## Requirements
 

@@ -13,7 +13,7 @@ extension EnvironmentValues {
 }
 
 extension View {
-    /// Changes how sign-up cards inside this view look, in place of their dashboard design.
+    /// Changes how signup cards inside this view look, in place of their dashboard design.
     ///
     /// ```swift
     /// SignupCard("YOUR_LIST")

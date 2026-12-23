@@ -14,7 +14,7 @@ import Observation
 @MainActor
 @Observable
 public final class Subscription {
-    /// The live sign-up cards service.
+    /// The live Signup Cards service.
     public nonisolated static let defaultServer = URL(string: "https://api.signup.cards")!
 
     public private(set) var status: SubscriptionStatus

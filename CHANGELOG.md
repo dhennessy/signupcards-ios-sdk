@@ -1,7 +1,7 @@
 # Changelog
 
 ## Unreleased
-A new start, for the new sign-up cards service. Earlier versions no longer work.
+A new start, for the new Signup Cards service. Earlier versions no longer work.
 
 ### Added
 - `SignupCard`, a SwiftUI card for iOS and macOS
