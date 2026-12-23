@@ -67,6 +67,11 @@ public struct SignupCard: View {
                 CardForm(subscription: subscription, settings: settings, accent: accent, corners: corners) { show(.signedUp) }
                     .padding(.top, 8)
             }
+
+            if settings.badge == true {
+                CardFootnote(label: "Powered by Signup Cards", destination: Self.website)
+                    .padding(.top, 4)
+            }
         }
         .frame(maxWidth: 440, alignment: .leading)
         .modifier(CardBackground(corners: corners, isShown: style.showsBackground ?? true))
@@ -96,6 +101,8 @@ public struct SignupCard: View {
     #else
     private static let didBecomeActive = UIApplication.didBecomeActiveNotification
     #endif
+
+    private static let website = URL(string: "https://signup.cards/")!
 
     private var title: String {
         switch subscription.status {

@@ -2,6 +2,13 @@
 
 ## Unreleased
 
+## [0.7.0] 2026-12-23
+### Added
+- Cards on the free plan say "Powered by Signup Cards" below the form
+
+### Fixed
+- The privacy policy link is no longer bright blue on the Mac
+
 ## [0.6.0] 2026-12-23
 A new start, for the new Signup Cards service. Earlier versions no longer work.
 

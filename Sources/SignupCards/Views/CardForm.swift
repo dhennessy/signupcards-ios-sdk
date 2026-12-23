@@ -32,9 +32,7 @@ struct CardForm: View {
                     .foregroundStyle(.red)
             }
             if let privacyUrl = settings.privacyUrl {
-                Link("Privacy policy", destination: privacyUrl)
-                    .font(.callout)
-                    .tint(.secondary)
+                CardFootnote(label: "Privacy policy", destination: privacyUrl)
             }
         }
     }
