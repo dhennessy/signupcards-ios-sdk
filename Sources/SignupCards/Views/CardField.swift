@@ -8,15 +8,23 @@ struct CardField: ViewModifier {
 
     func body(content: Content) -> some View {
         #if os(iOS)
-        content
+        field(content)
             .textFieldStyle(.plain)
             .padding(padding)
             .background(.background, in: .rect(cornerRadius: corners.controlRadius))
             .overlay { RoundedRectangle(cornerRadius: corners.controlRadius).strokeBorder(.tertiary) }
         #else
-        content
+        field(content)
             .textFieldStyle(.roundedBorder)
             .controlSize(.large)
         #endif
+    }
+
+    /// Undoes what a form does to its fields on the Mac: it shows each label beside the field,
+    /// where it repeats the prompt, and aligns the text to the right. VoiceOver still reads the label.
+    private func field(_ content: Content) -> some View {
+        content
+            .labelsHidden()
+            .multilineTextAlignment(.leading)
     }
 }

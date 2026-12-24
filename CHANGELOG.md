@@ -2,6 +2,10 @@
 
 ## Unreleased
 
+## [0.7.1] 2026-12-24
+### Fixed
+- In a `Form` on the Mac, fields no longer show their label twice or align text to the right
+
 ## [0.7.0] 2026-12-23
 ### Added
 - Cards on the free plan say "Powered by Signup Cards" below the form
